@@ -5,6 +5,7 @@
 // object are written byte for byte, each followed by LF; everything else
 // is dropped. JSON.parse follows the RFC 8259 grammar, so it decides what
 // is malformed; the original bytes are kept, never re-serialized.
+// Kept lines are original byte slices plus LF, assembled once at the end.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const name = readdirSync('/input')[0];
